@@ -121,8 +121,13 @@ namespace Kutuphane_Otomasyonu
                 string bauthor = txtBookAuthor.Text;
                 string bPublication = txtBookPub.Text;
                 string bData = txtPurchase.Text;
-                string bPrice = txtBookPrice.Text;
-                string bQuan = txtBookQuantity.Text;
+                int bPrice;
+                int bQuan;
+                if (!int.TryParse(txtBookPrice.Text, out bPrice) || !int.TryParse(txtBookQuantity.Text, out bQuan))
+                {
+                    MessageBox.Show("Price and Quantity must be numbers", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 string connectionString = @"Data Source=localhost; Database=NewBook; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {

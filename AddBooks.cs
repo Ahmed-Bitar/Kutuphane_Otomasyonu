@@ -39,8 +39,12 @@ namespace Kutuphane_Otomasyonu
                 string bauthor = txtAuthor.Text;
                 string publication = txtPublication.Text;
                 string pdata = dateTimePicker1.Text;
-                int price = int.Parse(txtPrice.Text);
-                int quan = int.Parse(txtQuantity.Text);
+                int price, quan;
+                if (!int.TryParse(txtPrice.Text, out price) || !int.TryParse(txtQuantity.Text, out quan))
+                {
+                    MessageBox.Show("Price and Quantity must be numbers", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 string connectionString = @"Data Source=localhost; Database=NewBook; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {

@@ -120,7 +120,12 @@ namespace Kutuphane_Otomasyonu
                 string erollment = txtErollment.Text;
                 string department = txtDepartment.Text;
                 string stSem = txtStSem.Text;
-                Int64 stCont = Int64.Parse(txtStCont.Text);
+                Int64 stCont;
+                if (!Int64.TryParse(txtStCont.Text, out stCont))
+                {
+                    MessageBox.Show("Contact number must contain digits only", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 string email = txtEmail.Text;
 
                 string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";

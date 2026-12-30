@@ -26,7 +26,12 @@ namespace Kutuphane_Otomasyonu
                 string enroll = txtErollmentNo.Text;
                 string dep = txtDepartment.Text;
                 string sem = txtStudentSem.Text;
-                Int64 mobile = Int64.Parse(txtStudentCont.Text);
+                Int64 mobile;
+                if (!Int64.TryParse(txtStudentCont.Text, out mobile))
+                {
+                    MessageBox.Show("Contact number must contain digits only", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 string email = txtEmail.Text;
                 string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
