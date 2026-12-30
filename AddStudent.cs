@@ -28,7 +28,7 @@ namespace Kutuphane_Otomasyonu
                 string sem = txtStudentSem.Text;
                 Int64 mobile = Int64.Parse(txtStudentCont.Text);
                 string email = txtEmail.Text;
-                string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     SqlCommand cmd = new SqlCommand("INSERT INTO newStudentTable (sname, enroll, dep, sem, contact, email) VALUES (@sname, @enroll, @dep, @sem, @mobile, @email)", sqlConnection);

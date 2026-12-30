@@ -41,7 +41,7 @@ namespace Kutuphane_Otomasyonu
                 string pdata = dateTimePicker1.Text;
                 int price = int.Parse(txtPrice.Text);
                 int quan = int.Parse(txtQuantity.Text);
-                string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
+                string connectionString = @"Data Source=localhost; Database=NewBook; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     SqlCommand cmd = new SqlCommand("INSERT INTO AddBook (bName, bAuthor, bPubl, bPDate, bPrice, bQuan) VALUES (@bname, @bauthor, @publication, @pdata, @price, @quan)", sqlConnection);

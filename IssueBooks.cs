@@ -28,7 +28,7 @@ namespace Kutuphane_Otomasyonu
 
         private void IssueBooks_Load(object sender, EventArgs e)
         {
-            using (SqlConnection sqlConnection = new SqlConnection(@"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True"))
+            using (SqlConnection sqlConnection = new SqlConnection(@"Data Source=localhost; Database=NewBook; Integrated Security=True"))
             {
                 string query = "SELECT bName FROM AddBook";
 
@@ -55,7 +55,7 @@ namespace Kutuphane_Otomasyonu
             if (txtSearchSt.Text != "")
             {
                 string eid = txtSearchSt.Text;
-                string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
@@ -114,7 +114,7 @@ namespace Kutuphane_Otomasyonu
                     string email = txtStEmail.Text;
                     string bookname = comboBoxBookName.Text;
                     string bookIssueDate = dateTimePicker1.Text;
-                    string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                    string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                     using (SqlConnection con = new SqlConnection(connectionString))
                     {
                         con.Open();

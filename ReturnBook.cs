@@ -62,7 +62,7 @@ namespace Kutuphane_Otomasyonu
             if(txtSearchSt.Text != "" )
             {
                 SqlConnection sqlConnection = new SqlConnection();
-                sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                sqlConnection.ConnectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 SqlCommand cmd = new SqlCommand();
                 cmd.Connection = sqlConnection;
 
@@ -88,7 +88,7 @@ namespace Kutuphane_Otomasyonu
 
         private void btnReturn_Click(object sender, EventArgs e)
         {
-            string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+            string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             {
                 string query = "UPDATE IRBook SET book_return_date = @ReturnDate WHERE std_enroll = @StudentEnroll AND id = @RowId";

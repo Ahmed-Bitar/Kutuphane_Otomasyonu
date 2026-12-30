@@ -35,7 +35,7 @@ namespace Kutuphane_Otomasyonu
             panel1.Visible = true;
 
             SqlConnection sqlConnection = new SqlConnection();
-            sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+            sqlConnection.ConnectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
             SqlCommand cmd = new SqlCommand();
             cmd.Connection = sqlConnection;
 
@@ -60,7 +60,7 @@ namespace Kutuphane_Otomasyonu
         {
             panel1.Visible = false; 
             SqlConnection sqlConnection = new SqlConnection();
-            sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+            sqlConnection.ConnectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
             SqlCommand cmd = new SqlCommand();
             cmd.Connection = sqlConnection;
 
@@ -78,7 +78,7 @@ namespace Kutuphane_Otomasyonu
             {
                 pictureBox1.Image = Properties.Resources.StudentSearshImage;
                 SqlConnection sqlConnection = new SqlConnection();
-                sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                sqlConnection.ConnectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 SqlCommand cmd = new SqlCommand();
                 cmd.Connection = sqlConnection;
 
@@ -93,7 +93,7 @@ namespace Kutuphane_Otomasyonu
             {
                 pictureBox1.Image = Properties.Resources.ViewStudentImage;
                 SqlConnection sqlConnection = new SqlConnection();
-                sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                sqlConnection.ConnectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 SqlCommand cmd = new SqlCommand();
                 cmd.Connection = sqlConnection;
 
@@ -123,7 +123,7 @@ namespace Kutuphane_Otomasyonu
                 Int64 stCont = Int64.Parse(txtStCont.Text);
                 string email = txtEmail.Text;
 
-                string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
+                string connectionString = @"Data Source=localhost; Database=NewStudent; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
@@ -152,7 +152,7 @@ namespace Kutuphane_Otomasyonu
         {
             if (MessageBox.Show("Data Will Be Updated. Confirm!", "Confirmation Dialog!", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) == DialogResult.OK)
             {
-                using (SqlConnection sqlConnection = new SqlConnection(@"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True"))
+                using (SqlConnection sqlConnection = new SqlConnection(@"Data Source=localhost; Database=NewStudent; Integrated Security=True"))
                 {
                     sqlConnection.Open();
 
