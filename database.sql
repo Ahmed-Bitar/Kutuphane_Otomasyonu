@@ -1,0 +1,51 @@
+IF DB_ID('Login') IS NULL CREATE DATABASE [Login];
+IF DB_ID('NewBook') IS NULL CREATE DATABASE NewBook;
+IF DB_ID('NewStudent') IS NULL CREATE DATABASE NewStudent;
+GO
+USE [Login];
+IF OBJECT_ID('Users') IS NULL
+CREATE TABLE Users (
+    id INT IDENTITY PRIMARY KEY,
+    name NVARCHAR(100) NOT NULL,
+    email NVARCHAR(200) NOT NULL,
+    password NVARCHAR(100) NOT NULL,
+    giren NVARCHAR(20) NOT NULL
+);
+GO
+USE NewBook;
+IF OBJECT_ID('AddBook') IS NULL
+CREATE TABLE AddBook (
+    bid INT IDENTITY PRIMARY KEY,
+    bName NVARCHAR(200) NOT NULL,
+    bAuthor NVARCHAR(200) NOT NULL,
+    bPubl NVARCHAR(200) NOT NULL,
+    bPDate NVARCHAR(100) NOT NULL,
+    bPrice INT NOT NULL,
+    bQuan INT NOT NULL
+);
+GO
+USE NewStudent;
+IF OBJECT_ID('newStudentTable') IS NULL
+CREATE TABLE newStudentTable (
+    stuid INT IDENTITY PRIMARY KEY,
+    sname NVARCHAR(100) NOT NULL,
+    enroll NVARCHAR(50) NOT NULL,
+    dep NVARCHAR(100) NOT NULL,
+    sem NVARCHAR(50) NOT NULL,
+    contact BIGINT NOT NULL,
+    email NVARCHAR(200) NOT NULL
+);
+IF OBJECT_ID('IRBook') IS NULL
+CREATE TABLE IRBook (
+    id INT IDENTITY PRIMARY KEY,
+    std_enroll NVARCHAR(50) NOT NULL,
+    std_name NVARCHAR(100) NOT NULL,
+    std_dep NVARCHAR(100),
+    std_sem NVARCHAR(50),
+    std_contact BIGINT,
+    std_email NVARCHAR(200),
+    book_name NVARCHAR(200) NOT NULL,
+    book_issue_date NVARCHAR(100) NOT NULL,
+    book_return_date DATETIME NULL
+);
+GO

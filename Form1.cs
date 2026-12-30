@@ -35,7 +35,7 @@ namespace Kutuphane_Otomasyonu
         {
             if(txtUserName.Text !="" && txtPassword.Text != "")
             {
-                string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=Login; User Id=MyUser; Password=MyPassword;";
+                string connectionString = @"Data Source=.\SQLEXPRESS; Database=Login; Integrated Security=True;";
 
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
@@ -89,7 +89,7 @@ namespace Kutuphane_Otomasyonu
         {
             if(txtFullName.Text !="" && txtEmail.Text !="" && txtCreatePassword.Text != "")
             {
-                string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=Login; User Id=MyUser; Password=MyPassword;";
+                string connectionString = @"Data Source=.\SQLEXPRESS; Database=Login; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
@@ -154,7 +154,7 @@ namespace Kutuphane_Otomasyonu
         {
             if(txtResetPassword.Text != "")
             {
-                string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=Login; User Id=MyUser; Password=MyPassword;";
+                string connectionString = @"Data Source=.\SQLEXPRESS; Database=Login; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
@@ -281,7 +281,7 @@ namespace Kutuphane_Otomasyonu
 
             if (txtFullName.Text != "" && txtEmail.Text != "" && txtCreatePassword.Text != "")
             {
-                string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=Login; User Id=MyUser; Password=MyPassword;";
+                string connectionString = @"Data Source=.\SQLEXPRESS; Database=Login; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();

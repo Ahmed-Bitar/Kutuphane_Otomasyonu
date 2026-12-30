@@ -31,7 +31,7 @@ namespace Kutuphane_Otomasyonu
         {
             panel3.Visible=false;
             SqlConnection sqlConnection = new SqlConnection();
-            sqlConnection.ConnectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewBook; User Id=MyUser; Password=MyPassword;";
+            sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
             SqlCommand cmd = new SqlCommand();
             cmd.Connection = sqlConnection;
 
@@ -53,7 +53,7 @@ namespace Kutuphane_Otomasyonu
             panel3.Visible = true;
 
             SqlConnection sqlConnection = new SqlConnection();
-            sqlConnection.ConnectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewBook; User Id=MyUser; Password=MyPassword;";
+            sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
             SqlCommand cmd = new SqlCommand();
             cmd.Connection = sqlConnection;
 
@@ -80,7 +80,7 @@ namespace Kutuphane_Otomasyonu
             if (txtRefresh.Text != "")
             {
                 SqlConnection sqlConnection = new SqlConnection();
-                sqlConnection.ConnectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewBook; User Id=MyUser; Password=MyPassword;";
+                sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
                 SqlCommand cmd = new SqlCommand();
                 cmd.Connection = sqlConnection;
 
@@ -94,7 +94,7 @@ namespace Kutuphane_Otomasyonu
             else
             {
                 SqlConnection sqlConnection = new SqlConnection();
-                sqlConnection.ConnectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewBook; User Id=MyUser; Password=MyPassword;";
+                sqlConnection.ConnectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
                 SqlCommand cmd = new SqlCommand();
                 cmd.Connection = sqlConnection;
 
@@ -123,7 +123,7 @@ namespace Kutuphane_Otomasyonu
                 string bData = txtPurchase.Text;
                 string bPrice = txtBookPrice.Text;
                 string bQuan = txtBookQuantity.Text;
-                string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewBook; User Id=MyUser; Password=MyPassword;";
+                string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
@@ -152,7 +152,7 @@ namespace Kutuphane_Otomasyonu
         {
             if (MessageBox.Show("Data Will Be Updated. Confirm!", "Confirmation Dialog!", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) == DialogResult.OK)
             {
-                string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewBook; User Id=MyUser; Password=MyPassword;";
+                string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewBook; Integrated Security=True;";
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();

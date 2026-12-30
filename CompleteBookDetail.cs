@@ -25,7 +25,7 @@ namespace Kutuphane_Otomasyonu
 
         private void CompleteBookDetail_Load(object sender, EventArgs e)
         {
-            string connectionString = @"Data Source=ABDULKARIM\SQLEXPRESS; Database=NewStudent; User Id=MyUser; Password=MyPassword;";
+            string connectionString = @"Data Source=.\SQLEXPRESS; Database=NewStudent; Integrated Security=True;";
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             {
                 SqlCommand cmd = new SqlCommand();
